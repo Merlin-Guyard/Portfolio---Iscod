@@ -548,7 +548,8 @@ main {
 }
 
 // =========================================================
-// Page d'accueil : réalisations à gauche, compétences à droite
+// Page d'accueil (réalisations à gauche, compétences à droite) et cartes de
+// navigation réutilisées dans les fiches : .project-card(s) et .skill-chips
 // =========================================================
 .home-hero {
   max-width: 46rem;
@@ -611,7 +612,7 @@ main {
   }
 }
 
-.home-projects {
+.project-cards {
   list-style: none;
   padding: 0;
   margin: 0;
@@ -619,7 +620,7 @@ main {
   gap: 0.9rem;
 }
 
-.home-project {
+.project-card {
   display: flex;
   align-items: center;
   gap: 1.25rem;
@@ -642,7 +643,7 @@ main {
     box-shadow: 0 6px 20px rgba(31, 78, 121, 0.15);
     color: var(--doc-text);
 
-    .home-project__arrow {
+    .project-card__arrow {
       transform: translateX(4px);
       color: var(--doc-h1);
     }
@@ -715,7 +716,7 @@ main {
   }
 }
 
-.home-skills {
+.skill-chips {
   padding: 1.5rem;
   background: var(--doc-tint);
   border: 1px solid var(--doc-border);
@@ -727,6 +728,7 @@ main {
     font-variant: small-caps;
     letter-spacing: 0.03em;
     color: var(--doc-h1);
+    margin-top: 0;
     margin-bottom: 0.75rem;
 
     &:not(:first-child) {
