@@ -17,46 +17,277 @@
         <a class="nav-link" href="/pages/realisations/realisation-5.html">Réalisation 5</a>
       </nav>
 
-      <h1 class="mb-4">Réalisation 1</h1>
+      <article class="doc-realisation">
+        <h1 class="doc-title">Robotisation d’une ligne de carrousels de voussoirs</h1>
 
-      <article>
-        <section class="mb-5">
-          <h2 class="h4">Présentation du projet</h2>
-          <!-- TODO: définition du projet / de la réalisation -->
+        <!-- 1. Principe -->
+        <section>
+          <h2><span class="doc-num">1</span>Principe</h2>
+
+          <h3><span class="doc-num">1.1</span>Objectif</h3>
+          <p>
+            Cette installation s’est intégrée sur une ligne existante de création de voussoirs. La
+            ligne actuelle était composée de 42 moules répartis en 7 diversités.
+          </p>
+          <p>
+            Ces îlots sont positionnés le long d’un carrousel de voussoirs après le poste de
+            remplissage et de démoulage. L’objectif de ces installations est de réaliser de manière
+            automatique les opérations suivantes&nbsp;:
+          </p>
+          <ul>
+            <li>Le brossage des moules afin d’enlever les résidus de béton</li>
+            <li>Le soufflage des surfaces des moules dans le but d’évacuer les poussières</li>
+            <li>Le huilage des moules afin de faciliter le process et le démoulage</li>
+            <li>Le talochage des moules afin d’assurer une paroi lisse avant la cuisson</li>
+          </ul>
+          <p>
+            Ces îlots robotisés, appelés îlots de préparation et de nettoyage, ont été intégrés au
+            sein de l’usine STRADAL et ont pour buts de&nbsp;:
+          </p>
+          <ul>
+            <li>Réduire la charge physique des opérateurs</li>
+            <li>
+              Accélérer la cadence de production pour le développement des infrastructures du Grand
+              Paris.
+            </li>
+          </ul>
+
+          <h3><span class="doc-num">1.2</span>Contraintes d’exploitation</h3>
+          <p>Les contraintes liées à l’utilisation de la machine sont les suivantes&nbsp;:</p>
+          <ul>
+            <li>Conduite de la machine par un seul opérateur</li>
+            <li>Capacité de fonctionnement des équipements&nbsp;: 5j/7, 24h/24</li>
+            <li>Production&nbsp;: 3x8h, 5 jours/semaine</li>
+            <li>Cadence de production&nbsp;: 7 minutes / voussoir</li>
+          </ul>
         </section>
 
-        <section class="mb-5">
-          <h2 class="h4">Objectifs, contexte, enjeux et risques</h2>
-          <!-- TODO -->
+        <!-- 2. Acteurs -->
+        <section>
+          <h2><span class="doc-num">2</span>Acteurs</h2>
+
+          <h3><span class="doc-num">2.1</span>Bouygues Énergies et Services</h3>
+          <p>
+            Afin d’assurer le bon fonctionnement du projet, différentes équipes se sont mises en
+            place&nbsp;:
+          </p>
+          <ul>
+            <li>
+              Partie conception&nbsp;:
+              <ul class="list-dash">
+                <li>
+                  Automaticien (Conception, développement, tests des îlots et formation des
+                  opérateurs)
+                </li>
+                <li>Roboticien (Conception, développement, tests des robots)</li>
+              </ul>
+            </li>
+            <li>
+              Partie installation&nbsp;:
+              <ul class="list-dash">
+                <li>Mécanicien (Conception et installation des équipements)</li>
+                <li>
+                  Électriciens (Installation du coffret électrique et pneumatique, raccordements)
+                </li>
+              </ul>
+            </li>
+          </ul>
+
+          <h3><span class="doc-num">2.2</span>Stradal</h3>
+          <ul class="list-dash">
+            <li>Maître d’ouvrage (Coordination du projet avec Bouygues E&amp;S)</li>
+            <li>
+              Chef de maintenance et opérateurs (Assistance et retours de leurs expériences métiers
+              sur l’installation déjà existante)
+            </li>
+          </ul>
+
+          <h3><span class="doc-num">2.3</span>Extérieur</h3>
+          <ul class="list-dash">
+            <li>Automaticiens Group HM développant un 3ème îlot de cuisson entre les nôtres</li>
+            <li>Contrôleur Dekra s’assurant de la conformité de la sécurité de nos installations.</li>
+          </ul>
         </section>
 
-        <section class="mb-5">
-          <h2 class="h4">Étapes — ce que j'ai fait</h2>
-          <!-- TODO -->
+        <!-- 3. Conception et développement -->
+        <section>
+          <h2><span class="doc-num">3</span>Conception et développement</h2>
+
+          <h3><span class="doc-num">3.1</span>Analyses</h3>
+          <p>
+            Dès la réception du projet, les 2 équipes internes de Bouygues E&amp;S ont commencé par
+            débattre en interne afin de planifier le plus efficacement possible le développement
+            d’un tel projet.
+          </p>
+          <p>
+            L’équipe installation a imposé ses contraintes en faisant remonter les prérequis
+            minimums. Suite à cela, une visite terrain a été organisée par Stradal afin de découvrir
+            le terrain et d’échanger avec les différents acteurs afin de découvrir au mieux les
+            contraintes et besoins métiers.
+          </p>
+          <p>
+            Une analyse fonctionnelle technique par îlots a alors été réalisée par les soins de
+            l’équipe conception.
+          </p>
+          <p>
+            Elle y détaille toutes les technologies, étapes et procédés utilisés pour le bon
+            fonctionnement des îlots.
+          </p>
+
+          <h3><span class="doc-num">3.2</span>Développement interne</h3>
+          <p>
+            Le développement du programme des automates et des robots a été réalisé au préalable
+            pour éviter toute perte de temps inutile sur le terrain ou gêner le client durant ses
+            opérations.
+          </p>
+          <p>
+            Ce développement bien que théorique doit être réalisé avec vigueur. Tout ce qui peut
+            être développé doit l’être sous peine de prendre du retard le jour J de l’installation
+            avec des fonctionnalités non développées.<br />
+            Il doit également être réalisé avec rigueur. Il serait inacceptable qu’une
+            fonctionnalité mal développée ou non testée envoie un des robots dans un mur, ou bien
+            pire, sur un être humain.
+          </p>
+
+          <h3><span class="doc-num">3.3</span>Installation à blanc</h3>
+          <p>
+            Nous avons décidé avec les équipes de Stradal de réaliser une installation à blanc dans
+            un de leurs hangars non utilisés où ils nous apporteraient un moule à voussoirs non
+            utilisé.
+          </p>
+          <p>
+            Bien qu’il s’agisse de travail supplémentaire, cela permet de gagner du temps par la
+            suite en évitant de mettre en pause toute la ligne de production pour le moindre bug.
+          </p>
+          <p>
+            Durant ces tests à blanc, nous nous sommes aperçus être bien loin des exigences métiers
+            nécessaires à la bonne production des voussoirs. Stradal nous a alors mis à disposition
+            un chef de maintenance et un opérateur travaillant sur la partie talochage afin de
+            corriger nos erreurs. Des ajustements matériels étaient nécessaires, un brossage fait
+            par un humain n’était tout simplement pas réalisable avec une brosse similaire par un
+            robot.<br />
+            Des ajustements logiciels étaient également nécessaires, les difficultés linguistiques
+            entre les équipes allemandes du Group HM et les nôtres ont donné lieu à un
+            quiproquo&nbsp;: nous utilisions tous les deux les mêmes automates Siemens. La
+            passerelle Profinet prévue n’était pas nécessaire et était mal configurée. Elle a
+            cependant été conservée pour garder une indépendance entre les installations mais sert à
+            ce jour de simple passe-plat.<br />
+            Pour finir, j’ai découvert un standard de programmation atypique concernant certains
+            capteurs numériques, les bits de poids fort et faible étaient inversés, nécessitant des
+            corrections internes quant à l’interprétation des résultats sous peine d’obtenir des
+            valeurs incohérentes.
+          </p>
+
+          <h3><span class="doc-num">3.4</span>Installation sur la ligne de production</h3>
+          <p>
+            Suite à la validation des tests par Bouygues E&amp;S et Stradal, l’installation des
+            îlots s’est faite en moins de deux jours. Un record possible grâce à la coordination des
+            équipes de Stradal et Bouygues. Personne n’était dispensé, j’ai pour ma part aidé à
+            installer les coffrets et les capteurs de l’installation.
+          </p>
+          <p>
+            Lors de la première mise en route, sur la ligne en production réelle, des problèmes sont
+            survenus. Principalement dus à des décalages physiques, parfois même de quelques
+            millimètres, des robots par rapport aux moules.
+          </p>
+          <p>
+            Nous avons alors petit à petit corrigé ces défauts jusqu’à atteindre un niveau de
+            nettoyage et de talochage supérieur aux exigences demandées grâce au temps immense sauvé
+            en amont du projet par les tests à blanc.
+          </p>
+
+          <h3><span class="doc-num">3.5</span>Inspection «&nbsp;surprise&nbsp;»</h3>
+          <p>
+            L’usine de Stradal a été notifiée le jour même d’une visite de sa direction voulant
+            présenter ses installations à ses collaborateurs pour les réseaux ferroviaires du Grand
+            Paris.<br />
+            Cependant, nous étions à ce moment en pleine correction des défauts sur la ligne de
+            production.<br />
+            Une solution folle a été trouvée par mon roboticien et moi-même&nbsp;: réaliser toutes
+            les actions métiers au détriment de la sécurité humaine en débridant les robots et en
+            shuntant la sécurité, nous permettant alors de réaliser plus facilement les cycles
+            robotiques.
+          </p>
+          <p>
+            Des barrières de sécurité secondaires ont été installées pour éloigner toute présence
+            humaine des installations à plus de 5 mètres (&lt;1 mètre avec les barrières des
+            îlots). Bien que la démonstration se soit faite à distance, elle s’est alors déroulée
+            sans encombre.
+          </p>
+          <p>
+            Quelques jours plus tard, les corrections effectuées, Dekra a pu valider notre
+            installation et nous laisser former les opérateurs dessus. Il y a moins d’un mois ils
+            réalisaient les tâches physiques de nettoyage et talochage, à présent ils supervisent et
+            maintiennent les robots qui le font à leur place.
+          </p>
+
+          <h3><span class="doc-num">3.6</span>Technologies</h3>
+          <p>Les technologies utilisées sont&nbsp;:</p>
+          <ul>
+            <li>
+              Matérielles&nbsp;:
+              <ul class="list-dash">
+                <li>
+                  Automate Siemens (Chef d’orchestre coordonnant tous les éléments de
+                  l’installation)
+                </li>
+                <li>Robot ABB (Pour réaliser les opérations ouvrières)</li>
+                <li>Réseau Profinet (pour communiquer avec l’installation d’HM Group)</li>
+                <li>Coffrets électrique et hydraulique</li>
+                <li>Ensemble de capteurs et actionneurs divers</li>
+              </ul>
+            </li>
+            <li>
+              Logicielles&nbsp;:
+              <ul class="list-dash">
+                <li>TIA Portal (backend)</li>
+                <li>WinCC (frontend)</li>
+                <li>RobotStudio (backend robot)</li>
+                <li>SolidWorks (Plans de l’installation)</li>
+              </ul>
+            </li>
+          </ul>
         </section>
 
-        <section class="mb-5">
-          <h2 class="h4">Acteurs — les interactions</h2>
-          <!-- TODO -->
+        <!-- 4. Résultat du projet -->
+        <section>
+          <h2><span class="doc-num">4</span>Résultat du projet</h2>
+          <p>
+            Ce projet était le premier pas de Bouygues E&amp;S dans le domaine du BTP pour sa
+            nouvelle branche automatisme.<br />
+            De mon côté, ce projet en autonomie totale vis-à-vis de l’automatisation m’a étrangement
+            permis d’apprendre à travailler en étroite collaboration avec mon équipe. Étant seul
+            maître de mon domaine métier, j’ai dû m’assurer de comprendre au mieux comment
+            l’installation électrique, hydraulique et robotique fonctionnait pour éviter tout point
+            bloquant.
+          </p>
         </section>
 
-        <section class="mb-5">
-          <h2 class="h4">Résultats</h2>
-          <!-- TODO: pour moi, pour l'entreprise -->
+        <!-- 5. Lendemains du projet -->
+        <section>
+          <h2><span class="doc-num">5</span>Lendemains du projet</h2>
+          <p>
+            Réussissant à délivrer les îlots en avance et avec la satisfaction complète de Stradal,
+            un second projet de duplicata de la ligne de production a été obtenu pour les métropoles
+            du sud de la France.
+          </p>
         </section>
 
-        <section class="mb-5">
-          <h2 class="h4">Les lendemains du projet</h2>
-          <!-- TODO: futur immédiat, a distance, aujourd'hui -->
+        <!-- 6. Ressenti personnel -->
+        <section>
+          <h2><span class="doc-num">6</span>Ressenti personnel</h2>
+          <p>
+            Durant le projet, des soucis ont été rencontrés au niveau de la direction qui ne
+            comprenait pas les demandes que je faisais à ma hiérarchie ainsi que des blocages
+            linguistiques entre notre équipe française et l’équipe allemande. S’il a été très simple
+            de communiquer avec mon équipe, il a été bien plus complexe de le faire avec des
+            intervenants extérieurs au projet. Adapter mon discours à mon interlocuteur était devenu
+            mon tout nouvel axe d’amélioration.
+          </p>
         </section>
 
-        <section class="mb-5">
-          <h2 class="h4">Mon regard critique</h2>
-          <!-- TODO -->
-        </section>
-
-        <section class="mb-5">
-          <h2 class="h4">Compétences liées</h2>
+        <section>
+          <h2>Compétences liées</h2>
           <ul>
             <!-- TODO: lien vers chaque compétence associée -->
             <li><a href="/pages/competences/[slug-competence].html">[Nom de la compétence]</a></li>
