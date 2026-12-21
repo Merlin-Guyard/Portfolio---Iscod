@@ -29,8 +29,13 @@ function rewriteRootRelativeUrls(root: ParentNode): void {
   const prefix = import.meta.env.BASE_URL.slice(0, -1);
   if (!prefix) return;
 
+  // Vite préfixe déjà lui-même les <img src> écrits dans les pages au build :
+  // on ignore ces chemins pour ne pas obtenir /<repo>/<repo>/...
   const isRootRelative = (value: string | null): value is string =>
-    !!value && value.startsWith("/") && !value.startsWith("//");
+    !!value &&
+    value.startsWith("/") &&
+    !value.startsWith("//") &&
+    !value.startsWith(`${prefix}/`);
 
   root.querySelectorAll<HTMLAnchorElement>("a[href]").forEach((el) => {
     const href = el.getAttribute("href");
