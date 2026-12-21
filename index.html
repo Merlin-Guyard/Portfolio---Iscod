@@ -12,32 +12,123 @@
   <body data-page="accueil">
     <div id="header-placeholder"></div>
 
-    <main>
-      <section class="hero container">
-        <h1 class="display-5 fw-bold">[Titre formation ?]</h1>
-        <p class="lead text-secondary mx-auto" style="max-width: 640px">
-          https://nehemiebarkia.fr/
-1. Faire l’objet d’un article spécifique, structuré et
-détaillé :
-- Article spécifique dans une page dédiée
-- Article détaillé
-- Article structuré (paragraphes, sous-titres,
-caractères)
-2. Intégrant les 4 notions suivantes, dans cet ordre ou
-non
-- Mes valeurs (focus sur l’expert en ingénierie
-humain, conscient, responsable…)
-- Mon projet professionnel, personnel
-- Mes principales qualités humaines
-- Mes principaux centres d’intérêt
-J’évite les expressions introductives auto-centristes
+    <main class="container py-5 doc-theme">
+      <header class="home-hero">
+        <div class="kicker">Expert en ingénierie du logiciel</div>
+        <h1>Merlin Guyard</h1>
+        <p class="doc-lead">
+          De la maintenance informatique au développement logiciel : technicien informatique, puis
+          développeur automaticien, aujourd'hui développeur logiciel full-stack.
         </p>
-      </section>
+        <div class="home-hero__links">
+          <a class="btn btn-primary" href="/pages/presentation.html">Ma présentation</a>
+          <a class="btn btn-outline-primary" href="/pages/parcours.html">Mon parcours</a>
+        </div>
+      </header>
 
-      <section class="container py-5">
-        <h2 class="mb-4">En bref</h2>
-        <!-- TODO: mettre en avant 2-3 chiffres clés / réalisations phares / accroche vers la présentation -->
-      </section>
+      <div class="row g-5">
+        <!-- Gauche : les 5 réalisations -->
+        <section class="col-lg-7" aria-labelledby="home-realisations">
+          <h2 class="home-section-title" id="home-realisations">
+            <a href="/pages/realisations/index.html">Mes réalisations</a>
+          </h2>
+
+          <ol class="home-projects">
+            <li>
+              <a class="home-project" href="/pages/realisations/realisation-1.html">
+                <span class="home-project__logo">
+                  <img src="/assets/img/logos/stradal.png" alt="Stradal" />
+                </span>
+                <span class="home-project__body">
+                  <span class="home-project__num">Réalisation 1</span>
+                  <span class="home-project__title">Robotisation des carrousels de voussoirs</span>
+                </span>
+                <i class="bi bi-arrow-right home-project__arrow" aria-hidden="true"></i>
+              </a>
+            </li>
+            <li>
+              <a class="home-project" href="/pages/realisations/realisation-2.html">
+                <span class="home-project__logo">
+                  <img src="/assets/img/logos/vnf.png" alt="Voies navigables de France" />
+                </span>
+                <span class="home-project__body">
+                  <span class="home-project__num">Réalisation 2</span>
+                  <!-- TODO: titre du projet (abrégé si nécessaire) -->
+                  <span class="home-project__title">Réalisation 2</span>
+                </span>
+                <i class="bi bi-arrow-right home-project__arrow" aria-hidden="true"></i>
+              </a>
+            </li>
+            <li>
+              <a class="home-project" href="/pages/realisations/realisation-3.html">
+                <span class="home-project__logo">
+                  <img src="/assets/img/logos/carriontp.jpg" alt="Carrion Travaux Publics" />
+                </span>
+                <span class="home-project__body">
+                  <span class="home-project__num">Réalisation 3</span>
+                  <!-- TODO: titre du projet (abrégé si nécessaire) -->
+                  <span class="home-project__title">Réalisation 3</span>
+                </span>
+                <i class="bi bi-arrow-right home-project__arrow" aria-hidden="true"></i>
+              </a>
+            </li>
+            <li>
+              <a class="home-project" href="/pages/realisations/realisation-4.html">
+                <span class="home-project__logo home-project__logo--dark">
+                  <img src="/assets/img/logos/proximity.png" alt="Proximity" />
+                </span>
+                <span class="home-project__body">
+                  <span class="home-project__num">Réalisation 4</span>
+                  <!-- TODO: titre du projet (abrégé si nécessaire) -->
+                  <span class="home-project__title">Réalisation 4</span>
+                </span>
+                <i class="bi bi-arrow-right home-project__arrow" aria-hidden="true"></i>
+              </a>
+            </li>
+            <li>
+              <a class="home-project" href="/pages/realisations/realisation-5.html">
+                <span class="home-project__logo home-project__logo--dark">
+                  <img src="/assets/img/logos/translymat.webp" alt="Translymat" />
+                </span>
+                <span class="home-project__body">
+                  <span class="home-project__num">Réalisation 5</span>
+                  <!-- TODO: titre du projet (abrégé si nécessaire) -->
+                  <span class="home-project__title">Réalisation 5</span>
+                </span>
+                <i class="bi bi-arrow-right home-project__arrow" aria-hidden="true"></i>
+              </a>
+            </li>
+          </ol>
+        </section>
+
+        <!-- Droite : les 10 compétences -->
+        <section class="col-lg-5" aria-labelledby="home-competences">
+          <h2 class="home-section-title" id="home-competences">
+            <a href="/pages/competences/index.html">Mes compétences</a>
+          </h2>
+
+          <div class="home-skills">
+            <h3>Compétences techniques</h3>
+            <ul>
+              <!-- TODO: remplacer par les intitulés des compétences -->
+              <li><a href="/pages/competences/competence-1.html">Compétence 1</a></li>
+              <li><a href="/pages/competences/competence-2.html">Compétence 2</a></li>
+              <li><a href="/pages/competences/competence-3.html">Compétence 3</a></li>
+              <li><a href="/pages/competences/competence-4.html">Compétence 4</a></li>
+              <li><a href="/pages/competences/competence-5.html">Compétence 5</a></li>
+            </ul>
+
+            <h3>Compétences humaines</h3>
+            <ul>
+              <li><a href="/pages/competences/competence-6.html">Compétence 6</a></li>
+              <li><a href="/pages/competences/competence-7.html">Compétence 7</a></li>
+              <li><a href="/pages/competences/competence-8.html">Compétence 8</a></li>
+              <li><a href="/pages/competences/competence-9.html">Compétence 9</a></li>
+              <li><a href="/pages/competences/competence-10.html">Compétence 10</a></li>
+            </ul>
+          </div>
+        </section>
+      </div>
     </main>
 
     <div id="footer-placeholder"></div>
