@@ -3,60 +3,229 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Réalisation 3 — Merlin Guyard</title>
+    <title>Refonte du SI QSE de CarrionTP — Merlin Guyard</title>
   </head>
   <body data-page="realisations">
     <div id="header-placeholder"></div>
 
     <main class="container py-5">
       <nav class="nav nav-pills mb-4 flex-wrap" aria-label="Autres réalisations">
-        <a class="nav-link" href="/pages/realisations/realisation-1.html">Réalisation 1</a>
-        <a class="nav-link" href="/pages/realisations/realisation-2.html">Réalisation 2</a>
-        <a class="nav-link active" href="/pages/realisations/realisation-3.html">Réalisation 3</a>
-        <a class="nav-link" href="/pages/realisations/realisation-4.html">Réalisation 4</a>
+        <a class="nav-link" href="/pages/realisations/realisation-1.html"
+          >Robotisation des carrousels de voussoirs</a
+        >
+        <a class="nav-link" href="/pages/realisations/realisation-2.html"
+          >Maintenance et modernisation fluviales</a
+        >
+        <a class="nav-link active" href="/pages/realisations/realisation-3.html"
+          >Refonte du SI QSE de CarrionTP</a
+        >
+        <a class="nav-link" href="/pages/realisations/realisation-4.html"
+          >Sondages par MiConcertation</a
+        >
         <a class="nav-link" href="/pages/realisations/realisation-5.html">Réalisation 5</a>
       </nav>
 
-      <h1 class="mb-4">Réalisation 3</h1>
+      <article class="doc-realisation">
+        <h1 class="doc-title">Refonte du SI QSE de CarrionTP</h1>
 
-      <article>
-        <section class="mb-5">
-          <h2 class="h4">Présentation du projet</h2>
-          <!-- TODO: définition du projet / de la réalisation -->
+        <!-- 1. Principe -->
+        <section>
+          <h2><span class="doc-num">1</span>Principe</h2>
+
+          <h3><span class="doc-num">1.1</span>Contexte</h3>
+          <p>
+            Ce projet a été réalisé de mars à décembre 2025 et rentre dans le cadre de mon mastère
+            «&nbsp;Expert en Ingénierie du Logiciel&nbsp;» avec ISCOD en alternance au sein de
+            Proximity. Pour autant, je travaille déjà sur la seconde version de ce logiciel depuis
+            mi-2026.
+          </p>
+          <p>J’occupe le poste de développeur full-stack chez Proximity.</p>
+          <p>
+            Matthieu Laclau, mon directeur, supervise mes missions en tant que tuteur. Pour autant,
+            il est également directeur du groupe CarrionTP et agit à la fois comme client et
+            fournisseur.
+          </p>
+
+          <h3><span class="doc-num">1.2</span>Objectif</h3>
+          <p>La gestion des ressources QSE de CarrionTP est à la fois désorganisée et obsolète.</p>
+          <p>
+            Les fiches (56 recensées) et les protocoles (30+) ne sont soit plus à jour, soit plus
+            utilisés, soit difficiles à trouver. L’accueil de nouveaux arrivants se fait toujours
+            par papier et, comme les fiches, doit être retranscrit informatiquement par la suite,
+            une étape souvent non réalisée par manque de temps ou par simple oubli.
+          </p>
+          <p>
+            La remontée des informations se fait principalement de bouche à oreille ou, selon
+            certains témoignages, celles-ci n’atteignent jamais l’équipe QSE. Un grand nombre
+            d’outils différents est utilisé pour partager ou stocker les données, aucun standard
+            n’existe.
+          </p>
+          <p>
+            Proximity a pour mission de mettre à disposition de l’équipe QSE un outil fiable,
+            utilisable par l’ensemble des collaborateurs de CarrionTP qui corrige tous les problèmes
+            cités plus haut.
+          </p>
+
+          <h3><span class="doc-num">1.3</span>Contraintes</h3>
+          <p>L’utilisation des logiciels suivants&nbsp;:</p>
+          <ul>
+            <li>
+              Timetonic, un tableur utilisant des bases de données relationnelles. Il s’agit d’un
+              outil no-code permettant la communication avec d’autres logiciels.
+            </li>
+            <li>
+              Zapier, logiciel permettant l’automatisation de tâches en provenance de logiciels
+              externes.
+            </li>
+          </ul>
+          <p>
+            Ces logiciels composent la base du logiciel déjà existant. J’ai décidé de réaliser un
+            revamping du logiciel plutôt que de repartir de zéro.
+          </p>
         </section>
 
-        <section class="mb-5">
-          <h2 class="h4">Objectifs, contexte, enjeux et risques</h2>
-          <!-- TODO -->
+        <!-- 2. Acteurs -->
+        <section>
+          <h2><span class="doc-num">2</span>Acteurs</h2>
+
+          <h3><span class="doc-num">2.1</span>Proximity</h3>
+          <p>
+            J’ai effectué cette mission seul. Pour autant, CarrionTP étant mon entreprise mère, j’ai
+            traité cette mission comme un projet interne à l’entreprise.
+          </p>
+
+          <h3><span class="doc-num">2.2</span>CarrionTP</h3>
+          <p>
+            L’animatrice QSE et la responsable QSE du groupe sont les 2 interlocutrices que j’ai
+            privilégiées durant cette mission. Je ne me suis cependant pas arrêté à elles, j’ai
+            interrogé une grande partie des collaborateurs de CarrionTP pour avoir leur avis sur le
+            système d’information actuel.
+          </p>
         </section>
 
-        <section class="mb-5">
-          <h2 class="h4">Étapes — ce que j'ai fait</h2>
-          <!-- TODO -->
+        <!-- 3. Conception et développement -->
+        <section>
+          <h2><span class="doc-num">3</span>Conception et développement</h2>
+
+          <h3><span class="doc-num">3.1</span>Version 1</h3>
+          <p>
+            Afin de mener à bien la mission, la responsable QSE et moi-même avons organisé des
+            réunions deux à quatre fois par mois. La méthode agile était la plus adaptée étant donné
+            que nous partagions nos locaux. Cela m’a permis de partager mon avancement sur les
+            fonctionnalités demandées et de rectifier le tir en cas de problème le plus vite
+            possible.
+          </p>
+          <p>
+            Pour la première version, Timetonic a été utilisé. Il s’agit d’un tableau comportant une
+            base de données relationnelle qui a pour but de stocker toutes les fiches, les
+            protocoles et de remonter des tableaux pour permettre à l’équipe QSE d’analyser ses
+            données.
+          </p>
+          <p>
+            La première réunion a consisté à établir le point de départ et à grossièrement définir
+            la ligne d’arrivée du projet.
+          </p>
+          <p>
+            Nous avons ensuite convenu sur la suivante de toutes les fonctionnalités possibles et
+            désirées. Il ne s’agissait pas là de les trier et de les ajouter à un backlog mais de
+            partager à ma responsable QSE, profane dans le domaine du développement logiciel, des
+            possibilités de sa future solution numérique.
+          </p>
+          <p>
+            Nous avons alors établi un rythme stable où toutes les 2 semaines, une fonctionnalité
+            pilier sortait (affichage des fiches, partage des protocoles, vue utilisateur pour
+            remonter les informations…).
+          </p>
+          <p>
+            Dès que l’application a atteint le statut MVP, nous avons procédé à la faire tester par
+            une équipe chantier de CarrionTP.
+          </p>
+          <p>
+            Étrangement, très peu de bugs ont été remontés du côté des utilisateurs malgré la
+            fréquence d’utilisation du logiciel. Cela m’a permis de plus facilement me consacrer aux
+            fonctionnalités secondaires évoquées durant nos entretiens bihebdomadaires.
+          </p>
+          <p>
+            C’est en janvier 2026 que nous avons, au travers d’un QR code, partagé l’application qui
+            ne nécessite ni installation, ni compte utilisateur. Dès le début de la phase de
+            lancement, beaucoup de bugs ayant échappé à la phase de test ont été remontés. Pour
+            autant, le succès de l’application a écrasé les quelques mécontentements causés par les
+            bugs.
+          </p>
+          <p>
+            Malheureusement, je n’ai pas été en mesure de corriger l’ensemble des bugs, à ce
+            moment-là contraint par les limites de Timetonic. J’ai cependant, en cours d’année 2026,
+            découvert un second outil no-code, Zyllio, palliant les défauts, principalement visuels,
+            de Timetonic.
+          </p>
+
+          <h3><span class="doc-num">3.2</span>Version 2</h3>
+          <p>Grâce à l’ajout de Zyllio, j’ai pu diviser l’application en 2 parties&nbsp;:</p>
+          <ul>
+            <li>
+              Timetonic&nbsp;: tableur permettant l’affichage et la gestion des données par l’équipe
+              QSE et les chefs de chantiers attitrés.
+            </li>
+            <li>
+              Zyllio&nbsp;: IDE permettant de réaliser des vues graphiques personnalisées et des
+              connexions avec des logiciels externes.
+            </li>
+          </ul>
+          <p>
+            Et, similaire à la première version, nous avons repris un rythme de sprints sur 2
+            semaines. Les bugs principaux ont été corrigés, mais certains persistent dus aux
+            nouvelles limitations propres à Zyllio. Cependant, cela avait été prévu en amont lors de
+            l’ajout de cette technologie pour deux raisons&nbsp;:
+          </p>
+          <ul>
+            <li>
+              Zyllio étant une toute nouvelle application en plein essor, je me suis étroitement
+              connecté à ses développeurs pour demander des fonctions sur mesure.
+            </li>
+            <li>
+              Pour les fonctions les moins aptes à être développées par Zyllio, il reste possible de
+              créer ses propres scripts en JavaScript pour répondre aux besoins de CarrionTP.
+            </li>
+          </ul>
         </section>
 
-        <section class="mb-5">
-          <h2 class="h4">Acteurs — les interactions</h2>
-          <!-- TODO -->
+        <!-- 4. Résultat du projet -->
+        <section>
+          <h2><span class="doc-num">4</span>Résultat du projet</h2>
+          <p>
+            Il s’agissait du projet de lancement lors de mon arrivée chez CarrionTP. Relancer
+            intégralement le système QSE, qui peinait à progresser et à atteindre ses objectifs
+            internes (qualification MASE, retours d’informations…) ainsi qu’à piloter la commande
+            d’une seconde version m’a assuré que CarrionTP était satisfait de ma prestation. J’ai
+            alors validé mon premier projet où mon tuteur a pu me juger en tant que client et
+            fournisseur.
+          </p>
         </section>
 
-        <section class="mb-5">
-          <h2 class="h4">Résultats</h2>
-          <!-- TODO: pour moi, pour l'entreprise -->
+        <!-- 5. Lendemains du projet -->
+        <section>
+          <h2><span class="doc-num">5</span>Lendemains du projet</h2>
+          <p>
+            Le groupe Carrion possédant d’autres filiales, il est prévu de proposer à l’ensemble du
+            groupe de fusionner leurs systèmes d’information dans la mesure du possible.
+          </p>
         </section>
 
-        <section class="mb-5">
-          <h2 class="h4">Les lendemains du projet</h2>
-          <!-- TODO: futur immédiat, a distance, aujourd'hui -->
+        <!-- 6. Ressenti personnel -->
+        <section>
+          <h2><span class="doc-num">6</span>Ressenti personnel</h2>
+          <p>
+            Ne pas m’apercevoir des bugs lors de la phase de test aurait pu grandement me faire
+            défaut. Heureusement que cela n’a pas gêné CarrionTP et qu’ils ont pu être corrigés par
+            la suite. Cependant, cela démontre une certaine limite des outils no-code et il serait
+            préférable de développer la prochaine solution sans passer par ces outils, afin de
+            pouvoir utiliser une chaîne de développement CI/CD correcte assurant des tests plus
+            poussés.
+          </p>
         </section>
 
-        <section class="mb-5">
-          <h2 class="h4">Mon regard critique</h2>
-          <!-- TODO -->
-        </section>
-
-        <section class="mb-5">
-          <h2 class="h4">Compétences liées</h2>
+        <section>
+          <h2>Compétences liées</h2>
           <div class="skill-chips">
             <h3>Compétences techniques</h3>
             <ul>

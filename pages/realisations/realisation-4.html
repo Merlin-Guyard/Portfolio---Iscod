@@ -3,60 +3,201 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Réalisation 4 — Merlin Guyard</title>
+    <title>Sondages par MiConcertation — Merlin Guyard</title>
   </head>
   <body data-page="realisations">
     <div id="header-placeholder"></div>
 
     <main class="container py-5">
       <nav class="nav nav-pills mb-4 flex-wrap" aria-label="Autres réalisations">
-        <a class="nav-link" href="/pages/realisations/realisation-1.html">Réalisation 1</a>
-        <a class="nav-link" href="/pages/realisations/realisation-2.html">Réalisation 2</a>
-        <a class="nav-link" href="/pages/realisations/realisation-3.html">Réalisation 3</a>
-        <a class="nav-link active" href="/pages/realisations/realisation-4.html">Réalisation 4</a>
+        <a class="nav-link" href="/pages/realisations/realisation-1.html"
+          >Robotisation des carrousels de voussoirs</a
+        >
+        <a class="nav-link" href="/pages/realisations/realisation-2.html"
+          >Maintenance et modernisation fluviales</a
+        >
+        <a class="nav-link" href="/pages/realisations/realisation-3.html"
+          >Refonte du SI QSE de CarrionTP</a
+        >
+        <a class="nav-link active" href="/pages/realisations/realisation-4.html"
+          >Sondages par MiConcertation</a
+        >
         <a class="nav-link" href="/pages/realisations/realisation-5.html">Réalisation 5</a>
       </nav>
 
-      <h1 class="mb-4">Réalisation 4</h1>
+      <article class="doc-realisation">
+        <h1 class="doc-title">Sondages par MiConcertation</h1>
 
-      <article>
-        <section class="mb-5">
-          <h2 class="h4">Présentation du projet</h2>
-          <!-- TODO: définition du projet / de la réalisation -->
+        <!-- 1. Principe -->
+        <section>
+          <h2><span class="doc-num">1</span>Principe</h2>
+
+          <h3><span class="doc-num">1.1</span>Contexte</h3>
+          <p>
+            Ce projet a été réalisé de février à mars 2026 dans le cadre de mon mastère
+            «&nbsp;Expert en Ingénierie du Logiciel&nbsp;» avec ISCOD en alternance avec Proximity.
+          </p>
+          <p>
+            J’occupe le poste de développeur full-stack et travaille en étroite collaboration avec
+            mes technico-commerciaux attitrés Bertrand Grizard et Arnaud Degano.
+          </p>
+          <p>Matthieu Laclau, mon directeur, supervise mes missions en tant que tuteur.</p>
+
+          <h3><span class="doc-num">1.2</span>Objectif</h3>
+          <p>
+            L’application MiConcertation intervient durant les élections municipales et permet aux
+            partis candidats une action en 3 temps&nbsp;:
+          </p>
+          <ul>
+            <li>Réaliser un sondage facilement accessible à tous leurs concitoyens.</li>
+            <li>Remonter les résultats avant les votes</li>
+            <li>Effectuer une annonce suite aux résultats des votes.</li>
+          </ul>
+
+          <h3><span class="doc-num">1.3</span>Contraintes</h3>
+          <p>La concertation repose fortement sur 3 points&nbsp;:</p>
+          <ul>
+            <li>Le visuel</li>
+            <li>L’accessibilité</li>
+            <li>La rapidité d’exécution des mises à jour</li>
+          </ul>
+          <p>
+            Cependant, il est très difficile de mettre à disposition des logiciels sur mesure au
+            jour le jour et cela avec un visuel pouvant satisfaire tout le monde.
+          </p>
         </section>
 
-        <section class="mb-5">
-          <h2 class="h4">Objectifs, contexte, enjeux et risques</h2>
-          <!-- TODO -->
+        <!-- 2. Acteurs -->
+        <section>
+          <h2><span class="doc-num">2</span>Acteurs</h2>
+
+          <h3><span class="doc-num">2.1</span>Proximity</h3>
+          <p>
+            Les technico-commerciaux de Proximity ont pour mission de solliciter un maximum de
+            collectivités en très peu de temps. L’idée et la mise en place du projet ne débutent
+            qu’en janvier, 3 mois avant les élections.<br />
+            En tant que développeur, je dois prioriser ces projets et me rendre disponible autant
+            que possible avec les clients. Dès lors qu’un technico-commercial décroche un contrat
+            avec l’une d’elles, c’est à moi de prendre le relais.
+          </p>
+
+          <h3><span class="doc-num">2.2</span>Collectivités</h3>
+          <p>
+            Les collectivités du Rhône sont nombreuses et chacun de leurs candidats a des exigences
+            différentes. Il y a un profil type, mais il n’est utilisé qu’en termes de prospect. Une
+            fois qu’un candidat et son parti adhèrent à notre logiciel, il y ajoute ses propres
+            exigences.
+          </p>
         </section>
 
-        <section class="mb-5">
-          <h2 class="h4">Étapes — ce que j'ai fait</h2>
-          <!-- TODO -->
+        <!-- 3. Conception et développement -->
+        <section>
+          <h2><span class="doc-num">3</span>Conception et développement</h2>
+
+          <h3><span class="doc-num">3.1</span>Zyllio</h3>
+          <p>
+            En réalisant une veille technologique suite à des échanges avec des confrères
+            développeurs, j’ai découvert l’outil no-code Zyllio.<br />
+            Ce logiciel permet une édition très facile des visuels et permet malgré tout de faire
+            tourner des scripts JavaScript en cas de demande spécifique en provenance du client.<br />
+            Une application vitrine a alors été conçue&nbsp;:
+          </p>
+          <ul>
+            <li>Présentation du parti et de son candidat sur une page d’accueil</li>
+            <li>Accès à divers sondages par le menu principal.</li>
+            <li>Collecte de dons/bénévolat</li>
+            <li>Renvoyer correctement les citoyens sur le site officiel des procurations.</li>
+            <li>Permettre aux utilisateurs d’être recontactés suite aux sondages.</li>
+            <li>Identifier les réponses frauduleuses</li>
+          </ul>
+          <p>
+            Afin de s’assurer d’une accessibilité exemplaire, la solution numérique ne nécessite pas
+            de téléchargement. Il s’agit d’un site web facilement navigable depuis un QR code sur
+            les affiches et les tracts distribués.
+          </p>
+          <p>
+            Pour concevoir ces applications le plus rapidement possible, des sprints très courts de
+            2 à 3 jours maximum ont été organisés. Et pour s’assurer que toutes les demandes et
+            remontées des partis étaient comprises correctement, j’ai adapté le canal de discussion
+            au cas par cas (appels, SMS, WhatsApp, mails, déplacement, Teams…).
+          </p>
+
+          <h3><span class="doc-num">3.2</span>Sondages</h3>
+          <p>
+            La première étape de sondage permet de collecter des informations et d’obtenir les
+            coordonnées des citoyens désirant réaliser des donations ou aider leur parti au travers
+            de bénévolat (tractage, évènements, marchés…).
+          </p>
+          <p>
+            Beaucoup d’utilisateurs aux intentions détournées se doivent d’être écartés et des
+            mesures ont été mises en place durant et après la collecte&nbsp;:
+          </p>
+          <ul>
+            <li>Réponses répétées (analyses par IA)</li>
+            <li>Mineurs (filtre sur les données récupérées)</li>
+            <li>
+              Attaques DDoS/Bombardement de réponses/Sabotages des réponses… (Multiples QR codes
+              pour enterrer les mouvements de masse suspects, analyse des réponses par l’IA…)
+            </li>
+          </ul>
+          <p>
+            Les résultats ont été triés par mes soins puis analysés par les commerciaux de Proximity
+            avant d’être envoyés à leurs partis respectifs.
+          </p>
+
+          <h3><span class="doc-num">3.3</span>Remontées et résultats</h3>
+          <p>
+            Suite aux sondages, il a fallu adapter les formulaires et procurations en résultats
+            accompagnés des dires des partis. Une période particulièrement délicate puisque les
+            partis ont naturellement fait des retours quelques jours avant les votes ou le lendemain
+            des résultats des élections.
+          </p>
+          <p>
+            Afin de réduire la charge de travail, des visuels de présentation ont été proposés au
+            préalable afin de réaliser un déploiement green-blue le plus rapidement possible.
+          </p>
         </section>
 
-        <section class="mb-5">
-          <h2 class="h4">Acteurs — les interactions</h2>
-          <!-- TODO -->
+        <!-- 4. Résultat du projet -->
+        <section>
+          <h2><span class="doc-num">4</span>Résultat du projet</h2>
+          <p>
+            Bien qu’il s’agisse d’un projet éphémère, l’application vitrine MiConcertation nous a
+            permis 2 choses&nbsp;:
+          </p>
+          <ul>
+            <li>
+              Débusquer la technologie de Zyllio qui nous servira par la suite pour parfaire le
+              visuel des autres applications de Proximity
+            </li>
+            <li>Créer des contacts avec les collectivités voisines</li>
+          </ul>
         </section>
 
-        <section class="mb-5">
-          <h2 class="h4">Résultats</h2>
-          <!-- TODO: pour moi, pour l'entreprise -->
+        <!-- 5. Lendemains du projet -->
+        <section>
+          <h2><span class="doc-num">5</span>Lendemains du projet</h2>
+          <p>
+            MiConcertation constitue à présent une activité complémentaire pour l’entreprise, mais
+            nous ne nous interdisons pas la possibilité de renouveler l’expérience avec l’arrivée
+            des élections présidentielles 2027 pour permettre aux collectivités d’échanger au mieux
+            avec leurs concitoyens.
+          </p>
         </section>
 
-        <section class="mb-5">
-          <h2 class="h4">Les lendemains du projet</h2>
-          <!-- TODO: futur immédiat, a distance, aujourd'hui -->
+        <!-- 6. Ressenti personnel -->
+        <section>
+          <h2><span class="doc-num">6</span>Ressenti personnel</h2>
+          <p>
+            Réaliser de multiples sprints avec un grand nombre de clients aux demandes diverses est
+            une expérience très complexe. Si MiConcertation a permis de nous faire connaître
+            localement et de décrocher des projets par la suite, il ne s’agit pas d’une activité
+            répétable sans avoir élargi l’équipe préalablement.
+          </p>
         </section>
 
-        <section class="mb-5">
-          <h2 class="h4">Mon regard critique</h2>
-          <!-- TODO -->
-        </section>
-
-        <section class="mb-5">
-          <h2 class="h4">Compétences liées</h2>
+        <section>
+          <h2>Compétences liées</h2>
           <div class="skill-chips">
             <h3>Compétences techniques</h3>
             <ul>
