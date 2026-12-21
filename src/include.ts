@@ -3,9 +3,11 @@
  */
 export async function loadPartials(): Promise<void> {
   const base = import.meta.env.BASE_URL;
+  // "no-cache" : le navigateur revalide les partials auprès du serveur à chaque
+  // chargement, sinon il peut afficher un ancien menu après une mise à jour du site.
   const [headerHtml, footerHtml] = await Promise.all([
-    fetch(`${base}partials/header.html`).then((res) => res.text()),
-    fetch(`${base}partials/footer.html`).then((res) => res.text()),
+    fetch(`${base}partials/header.html`, { cache: "no-cache" }).then((res) => res.text()),
+    fetch(`${base}partials/footer.html`, { cache: "no-cache" }).then((res) => res.text()),
   ]);
 
   const headerEl = document.getElementById("header-placeholder");
@@ -32,10 +34,7 @@ function rewriteRootRelativeUrls(root: ParentNode): void {
   // Vite préfixe déjà lui-même les <img src> écrits dans les pages au build :
   // on ignore ces chemins pour ne pas obtenir /<repo>/<repo>/...
   const isRootRelative = (value: string | null): value is string =>
-    !!value &&
-    value.startsWith("/") &&
-    !value.startsWith("//") &&
-    !value.startsWith(`${prefix}/`);
+    !!value && value.startsWith("/") && !value.startsWith("//") && !value.startsWith(`${prefix}/`);
 
   root.querySelectorAll<HTMLAnchorElement>("a[href]").forEach((el) => {
     const href = el.getAttribute("href");

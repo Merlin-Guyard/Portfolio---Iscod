@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Réalisation 5 — Merlin Guyard</title>
+    <title>Exploitation de parc par MiTranslymat — Merlin Guyard</title>
   </head>
   <body data-page="realisations">
     <div id="header-placeholder"></div>
@@ -22,49 +22,211 @@
         <a class="nav-link" href="/pages/realisations/realisation-4.html"
           >Sondages par MiConcertation</a
         >
-        <a class="nav-link active" href="/pages/realisations/realisation-5.html">Réalisation 5</a>
+        <a class="nav-link active" href="/pages/realisations/realisation-5.html"
+          >Exploitation de parc par MiTranslymat</a
+        >
       </nav>
 
-      <h1 class="mb-4">Réalisation 5</h1>
+      <article class="doc-realisation">
+        <h1 class="doc-title">Exploitation d’un parc de camions et engins par MiTranslymat</h1>
 
-      <article>
-        <section class="mb-5">
-          <h2 class="h4">Présentation du projet</h2>
-          <!-- TODO: définition du projet / de la réalisation -->
+        <!-- 1. Principe -->
+        <section>
+          <h2><span class="doc-num">1</span>Principe</h2>
+
+          <h3><span class="doc-num">1.1</span>Contexte</h3>
+          <p>
+            Ce projet, toujours en cours de réalisation depuis début 2026, rentre dans le cadre de
+            mon mastère «&nbsp;Expert en Ingénierie du Logiciel&nbsp;» avec ISCOD en alternance avec
+            Proximity.
+          </p>
+          <p>
+            J’occupe le poste de développeur full-stack et travaille en étroite collaboration avec
+            mes technico-commerciaux attitrés Bertrand Grizard et Arnaud Degano.
+          </p>
+          <p>Matthieu Laclau, mon directeur, supervise mes missions en tant que tuteur.</p>
+
+          <h3><span class="doc-num">1.2</span>Objectif</h3>
+          <p>L’application MiTranslymat a pour but de&nbsp;:</p>
+          <ul>
+            <li>
+              Coordonner les dispatchers des camions et engins pour des missions de
+              location/transfert/affrètement.
+            </li>
+            <li>Informer les chauffeurs de leurs missions en temps réel.</li>
+            <li>
+              Remonter directement les lettres de voiture à la direction et au client lorsqu’une
+              mission est terminée.
+            </li>
+            <li>
+              Permettre un suivi optimal des lettres de voiture pour assurer une facturation sans
+              encombre.
+            </li>
+          </ul>
+          <p>
+            L’application est déjà «&nbsp;opérationnelle&nbsp;» mais a été développée par une
+            entreprise extérieure en collaboration avec l’ancienne directrice de Translymat sans le
+            moindre écrit (cahier des charges, analyses, mails…). Elle ne valide pas les exigences
+            de Translymat et est jugée inutilisable par leur nouvelle direction.
+          </p>
+
+          <h3><span class="doc-num">1.3</span>Contraintes</h3>
+          <p>L’utilisation des logiciels suivants&nbsp;:</p>
+          <ul>
+            <li>
+              Timetonic, un tableur utilisant des bases de données relationnelles. Il s’agit d’un
+              outil no-code permettant la communication avec d’autres logiciels.
+            </li>
+            <li>
+              Zapier, logiciel permettant l’automatisation de tâches en provenance de logiciels
+              externes.
+            </li>
+          </ul>
+          <p>
+            Ces logiciels composent la base du logiciel déjà existant. J’ai décidé de réaliser un
+            revamping du logiciel plutôt que de repartir de zéro.
+          </p>
         </section>
 
-        <section class="mb-5">
-          <h2 class="h4">Objectifs, contexte, enjeux et risques</h2>
-          <!-- TODO -->
+        <!-- 2. Acteurs -->
+        <section>
+          <h2><span class="doc-num">2</span>Acteurs</h2>
+
+          <h3><span class="doc-num">2.1</span>Proximity</h3>
+          <p>
+            À l’aide de mes technico-commerciaux, nous nous assurons que les échanges se réalisent
+            correctement dorénavant. Tout est écrit et les échanges par mails sont constamment
+            classés et retranscrits dans un backlog par leurs soins.
+          </p>
+
+          <h3><span class="doc-num">2.2</span>Translymat</h3>
+          <p>
+            Les dispatchers et le service facturation forment un corps d’utilisateurs me remontant
+            tous les besoins métiers. Ils sont pour la plupart d’anciens chauffeurs et sont en
+            mesure de nous partager tout ce dont ils ont besoin.
+          </p>
         </section>
 
-        <section class="mb-5">
-          <h2 class="h4">Étapes — ce que j'ai fait</h2>
-          <!-- TODO -->
+        <!-- 3. Conception et développement -->
+        <section>
+          <h2><span class="doc-num">3</span>Conception et développement</h2>
+
+          <h3><span class="doc-num">3.1</span>Technologies</h3>
+          <p>Afin de mener au mieux le projet, il a fallu très tôt adapter les technologies.</p>
+          <p>Deux points bloquants sont survenus très tôt&nbsp;:</p>
+          <ul>
+            <li>Le visuel des plannings ne convient pas aux dispatchers.</li>
+            <li>Je suis limité par les outils proposés par Timetonic et Zapier.</li>
+          </ul>
+          <p>
+            Je me suis donc alors rapproché du Slack technique de Timetonic pour rencontrer leurs
+            développeurs et utilisateurs. Des mises à jour majeures arrivaient en début d’année
+            concernant les automatisations. Ainsi, il n’est plus utile de passer par Zapier et de
+            les réaliser en interne. De plus, certains utilisateurs m’ont fait la présentation de
+            Zyllio, un second logiciel no-code cette fois-ci axé sur la partie visuelle.
+          </p>
+          <p>
+            Les automatismes internes m’ont permis de réaliser plus proprement les fonctions métier
+            et Zyllio m’a permis de créer un frontend digne de ce nom pour visualiser les plannings,
+            que ce soit pour les dispatchers ou pour les chauffeurs.
+          </p>
+
+          <h3><span class="doc-num">3.2</span>Refonte du système</h3>
+          <p>
+            Timetonic joue sur une multitude de vues, chacune représentant un jeu de données&nbsp;:
+          </p>
+          <!-- Couleurs : chaque groupe de vues fusionné en une seule vue ci-dessous -->
+          <ul>
+            <li class="doc-color-blue">Vue Entreprises</li>
+            <li class="doc-color-blue">Vue Contacts</li>
+            <li class="doc-color-orange">Vue Chauffeurs</li>
+            <li class="doc-color-orange">Vue Camions</li>
+            <li class="doc-color-green">Vue Ordres de missions</li>
+            <li class="doc-color-green">Vue Lettres de voitures</li>
+          </ul>
+          <p>
+            En fusionnant les vues, j’ai pu gagner en organisation et simplifier les
+            automatismes&nbsp;:
+          </p>
+          <ul>
+            <li class="doc-color-blue">Vue clients</li>
+            <li class="doc-color-orange">Vue parc</li>
+            <li class="doc-color-green">Vue Lettres de voitures</li>
+          </ul>
+          <p>
+            De plus, les données ne transitant plus entre Timetonic et Zapier, il m’a été possible
+            de supprimer beaucoup de champs et de formules ayant pour simple but d’adapter les
+            données d’envoi et de réception.
+          </p>
+          <p>
+            C’est une étape clé car elle constitue la nouvelle base de mon programme pour toutes les
+            modifications futures.
+          </p>
+
+          <h3><span class="doc-num">3.3</span>Greffe de Zyllio</h3>
+          <p>
+            Afin de nous assurer d’être parfaitement en accord avec Translymat, des réunions
+            bimensuelles ont été prévues depuis septembre&nbsp;:
+          </p>
+          <p>
+            Semaines 1-2&nbsp;: Présentation du logiciel avec Zyllio sous forme de «&nbsp;Proof of
+            Concept&nbsp;»<br />
+            Semaines 3-4&nbsp;: Validation des vues Zyllio et ajout d’un espace chauffeur<br />
+            Semaines 5-6&nbsp;: Validation de l’espace chauffeur et corrections des bugs.<br />
+            Semaines 7-8 et plus&nbsp;: Ajout constant de fonctionnalités au backlog et de
+            corrections de bugs
+          </p>
+          <p>
+            Translymat a à présent un logiciel fonctionnel, prêt à passer en test. Durant le mois de
+            décembre, 6 chauffeurs en location et en transfert ont commencé à bêta-tester
+            l’application au travers des missions créées et envoyées par leurs dispatchers depuis
+            Timetonic ou Zyllio.
+          </p>
+          <p>
+            Dès lors que la phase de test sera terminée et que la version visuelle de l’application
+            avec Zyllio sera validée, ils pourront réaliser l’envoi de leurs lettres de voiture
+            automatiquement aux clients et à leur service facturation.
+          </p>
         </section>
 
-        <section class="mb-5">
-          <h2 class="h4">Acteurs — les interactions</h2>
-          <!-- TODO -->
+        <!-- 4. Résultat du projet -->
+        <section>
+          <h2><span class="doc-num">4</span>Résultat du projet</h2>
+          <p>
+            Il s’agit du projet ayant suscité mon recrutement au sein de Proximity. Réussir à
+            transformer la solution numérique inadéquate en un outil facile d’utilisation et
+            modifiable dans le temps a renforcé la confiance de M.&nbsp;Laclau à mon égard. Il m’a
+            alors confié la tâche de réaliser cet outil de dispatching en version SaaS, cette
+            fois-ci développée en interne sans passer par des outils no-code alors même que le
+            projet n’est pas totalement finalisé.
+          </p>
         </section>
 
-        <section class="mb-5">
-          <h2 class="h4">Résultats</h2>
-          <!-- TODO: pour moi, pour l'entreprise -->
+        <!-- 5. Lendemains du projet -->
+        <section>
+          <h2><span class="doc-num">5</span>Lendemains du projet</h2>
+          <p>
+            Si la phase de test se termine sans encombre, il s’agira d’un des logiciels de
+            l’entreprise que j’aurai l’occasion de présenter à des professionnels du BTP à
+            l’occasion du salon «&nbsp;France Infrastructures&nbsp;» le 28 janvier, dès le début de
+            la nouvelle année.
+          </p>
         </section>
 
-        <section class="mb-5">
-          <h2 class="h4">Les lendemains du projet</h2>
-          <!-- TODO: futur immédiat, a distance, aujourd'hui -->
+        <!-- 6. Ressenti personnel -->
+        <section>
+          <h2><span class="doc-num">6</span>Ressenti personnel</h2>
+          <p>
+            Si j’ai reçu tous les compliments de mon tuteur ainsi que de la direction de Translymat,
+            je n’en détiens pas tous les mérites. C’est l’aide communautaire des développeurs et des
+            utilisateurs des Slack Timetonic et Zyllio qui m’a permis d’aller si loin. J’espère
+            pouvoir l’année prochaine à mon tour aider les nouveaux développeurs rejoignant la
+            communauté.
+          </p>
         </section>
 
-        <section class="mb-5">
-          <h2 class="h4">Mon regard critique</h2>
-          <!-- TODO -->
-        </section>
-
-        <section class="mb-5">
-          <h2 class="h4">Compétences liées</h2>
+        <section>
+          <h2>Compétences liées</h2>
           <div class="skill-chips">
             <h3>Compétences techniques</h3>
             <ul>
