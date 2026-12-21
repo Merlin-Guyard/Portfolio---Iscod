@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fresque de parcours</title>
+<style>
+  :root{--ink:#1f2a3a;--muted:#5b6778;--bg:#f5f7fa;--accent:#2563eb;--accent2:#7c3aed;--logo-w:132px;--gap:22px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+  .wrap{max-width:900px;margin:0 auto;padding:44px 32px 56px}
+  header .kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600}
+  header h1{font-size:32px;font-weight:700;margin-top:6px}
+  header p{color:var(--muted);margin-top:6px;font-size:16px}
+
+  /* Frise verticale : le plus récent en haut, la flèche pointe vers le haut */
+  .fresque{position:relative;margin-top:44px;padding-top:30px}
+  .fresque::before{content:"";position:absolute;left:calc(var(--logo-w)/2 - 2px);top:14px;bottom:0;width:4px;border-radius:4px;
+    background:linear-gradient(180deg,var(--accent2) 0%,var(--accent) 30%,#0ea5e9 60%,#94a3b8 100%)}
+  .fresque::after{content:"";position:absolute;left:calc(var(--logo-w)/2 - 11px);top:0;
+    border-bottom:18px solid var(--accent2);border-left:11px solid transparent;border-right:11px solid transparent}
+
+  .item{display:grid;grid-template-columns:var(--logo-w) 1fr;gap:var(--gap);margin-bottom:26px;position:relative}
+  .item:last-child{margin-bottom:0}
+  .stop{display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;z-index:1}
+  .logo{width:var(--logo-w);height:84px;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;
+    padding:8px;box-shadow:0 2px 10px rgba(15,23,42,.12);border:1px solid #e5e7eb;overflow:hidden}
+  .logo img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+  .logo.dark{background:#0f172a;border-color:#0f172a}
+  .logo.bleed{padding:0}
+  .logo.bleed img{width:100%;height:100%;object-fit:cover}
+  .year{font-weight:700;font-size:14px;background:var(--bg);padding:2px 8px;border-radius:6px}
+
+  .card{background:#fff;border-radius:14px;padding:18px 20px 16px;box-shadow:0 1px 3px rgba(15,23,42,.08);
+    border-left:4px solid var(--c,#94a3b8);position:relative}
+  .card::before{content:"";position:absolute;left:-14px;top:36px;border-right:10px solid #fff;
+    border-top:9px solid transparent;border-bottom:9px solid transparent;filter:drop-shadow(-1px 0 0 rgba(15,23,42,.05))}
+  .card h2{font-size:18px;font-weight:700}
+  .card .role{color:var(--c,#334155);font-weight:600;font-size:14.5px;margin-top:2px}
+  .card ul{margin-top:10px;padding-left:18px;font-size:14px;color:var(--muted)}
+  .card li{margin:4px 0}
+  .tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+    padding:3px 9px;border-radius:999px;margin-top:10px}
+  .tag.live{background:#ede9fe;color:#6d28d9}
+  .tag.live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#7c3aed;margin-right:6px;
+    vertical-align:1px;animation:pulse 1.6s infinite}
+  .tag.form{background:#e0f2fe;color:#0369a1}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+  .school{margin-top:12px;padding:10px 12px;border-radius:10px;background:#f5f3ff;border:1px solid #ddd6fe;font-size:14px}
+  .school b{color:#5b21b6}
+  .current{box-shadow:0 6px 24px rgba(124,58,237,.18)}
+
+  @media (max-width:600px){
+    :root{--logo-w:96px;--gap:14px}
+    .wrap{padding:28px 16px 40px}
+    header h1{font-size:24px}
+    .logo{height:64px}
+    .year{font-size:12px;text-align:center}
+  }
+  @media print{ body{background:#fff} .year{background:#fff} .item{break-inside:avoid} }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">Parcours professionnel</div>
+  <h1>De la maintenance informatique au développement logiciel</h1>
+  <p>Technicien informatique, puis développeur automaticien, aujourd'hui développeur logiciel full-stack.</p>
+</header>
+
+<main class="fresque">
+
+  <div class="item">
+    <div class="stop"><div class="logo dark"><img src="{{proximity}}" alt="Proximity"></div><span class="year">2025 – 2027</span></div>
+    <article class="card current" style="--c:#7c3aed">
+      <h2>Proximity</h2>
+      <div class="role">Développeur logiciel full-stack</div>
+      <span class="tag live">Alternance en cours</span>
+      <div class="school">En alternance avec <b>ISCOD</b> : Mastère Expert en Ingénierie du Logiciel</div>
+    </article>
+  </div>
+
+  <div class="item">
+    <div class="stop"><div class="logo" style="background:#7451eb;border-color:#7451eb;padding:4px"><img src="{{openclassrooms}}" alt="OpenClassrooms"></div><span class="year">2022 – 2023</span></div>
+    <article class="card" style="--c:#7451eb">
+      <h2>OpenClassrooms</h2>
+      <div class="role">Formation Développeur d'application Java</div>
+      <span class="tag form">Formation</span>
+      <ul>
+        <li>Outil de gestion de patients générant des rapports de santé pour les médecins</li>
+        <li>Optimisation des performances d'une application de tourisme (threads, algorithmes adaptés)</li>
+        <li>Gestion des utilisateurs et de l'historique d'une application de paiement</li>
+        <li>Opérations CRUD pour organiser les données d'une application financière</li>
+        <li>Débogage et couverture de tests d'un système de parking repris en cours de développement</li>
+      </ul>
+    </article>
+  </div>
+
+  <div class="item">
+    <div class="stop"><div class="logo" style="padding:4px"><img src="{{gueret}}" alt="Gueret Automation"></div><span class="year">2019 – 2021</span></div>
+    <article class="card" style="--c:#d4232b">
+      <h2>Gueret Automation</h2>
+      <div class="role">Développeur automaticien</div>
+      <ul>
+        <li>Développement et modernisation des installations Gueret Automation sur site</li>
+      </ul>
+    </article>
+  </div>
+
+  <div class="item">
+    <div class="stop"><div class="logo" style="padding:4px"><img src="{{vnf}}" alt="Voies navigables de France"></div><span class="year">2019</span></div>
+    <article class="card" style="--c:#0d4f9e">
+      <h2>Voies navigables de France</h2>
+      <div class="role">Développeur automaticien</div>
+      <ul>
+        <li>Maintenance curative et préventive des écluses et barrages de la Seine et de l'Oise</li>
+        <li>Modernisation des installations</li>
+      </ul>
+    </article>
+  </div>
+
+  <div class="item">
+    <div class="stop"><div class="logo"><img src="{{bouygues}}" alt="Bouygues Énergies &amp; Services"></div><span class="year">2017 – 2018</span></div>
+    <article class="card" style="--c:#e2620e">
+      <h2>Bouygues Énergies &amp; Services</h2>
+      <div class="role">Développeur automaticien</div>
+      <ul>
+        <li>Développement, automatisation et mise en service d'îlots robotisés</li>
+        <li>Rédaction d'analyses fonctionnelles et de risques à partir des cahiers des charges</li>
+      </ul>
+    </article>
+  </div>
+
+  <div class="item">
+    <div class="stop"><div class="logo" style="background:#ececec;padding:4px"><img src="{{axeperf}}" alt="Axeperf"></div><span class="year">2012</span></div>
+    <article class="card" style="--c:#0e9fc6">
+      <h2>Axeperf</h2>
+      <div class="role">Technicien informatique</div>
+      <ul>
+        <li>Installation et réparation de matériel informatique</li>
+        <li>Assistance client et interventions à domicile</li>
+      </ul>
+    </article>
+  </div>
+
+</main>
+</div>
+</body>
+</html>

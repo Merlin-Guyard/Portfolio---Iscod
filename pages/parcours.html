@@ -9,18 +9,134 @@
     <div id="header-placeholder"></div>
 
     <main class="container py-5">
-      <h1 class="mb-3">Mon parcours</h1>
-      <p class="text-secondary mb-4">Frise anti-chronologique (du plus récent au plus ancien).</p>
+      <div class="fresque-wrap">
+        <header class="fresque-header">
+          <div class="kicker">Parcours professionnel</div>
+          <h1>De la maintenance informatique au développement logiciel</h1>
+          <p>
+            Technicien informatique, puis développeur automaticien, aujourd'hui développeur logiciel
+            full-stack.
+          </p>
+        </header>
 
-      <ol class="timeline">
-        <!-- TODO: dupliquer ce bloc pour chaque expérience / formation / certification -->
-        <li class="timeline__item">
-          <h2 class="h5">[Poste / Diplôme] — [Entreprise ou établissement]</h2>
-          <p class="text-secondary">[du xx/xxxx au xx/xxxx]</p>
-          <!-- 2e niveau de lecture (au survol, en popup, ou lien vers une page dédiée) :
-             responsabilité, statut, missions, liens vers réalisations et compétences liées -->
-        </li>
-      </ol>
+        <!-- Frise anti-chronologique : le plus récent en haut, la flèche pointe vers le haut -->
+        <div class="fresque">
+          <div class="fresque-item">
+            <div class="stop">
+              <div class="logo dark">
+                <img src="/assets/img/logos/proximity.png" alt="Proximity" />
+              </div>
+              <span class="year">2025 – 2027</span>
+            </div>
+            <article class="fresque-card current" style="--c: #7c3aed">
+              <h2>Proximity</h2>
+              <div class="role">Développeur logiciel full-stack</div>
+              <span class="tag live">Alternance en cours</span>
+              <div class="school">
+                En alternance avec <b>ISCOD</b> : Mastère Expert en Ingénierie du Logiciel
+              </div>
+            </article>
+          </div>
+
+          <div class="fresque-item">
+            <div class="stop">
+              <div class="logo" style="background: #7451eb; border-color: #7451eb; padding: 4px">
+                <img src="/assets/img/logos/openclassrooms.jpg" alt="OpenClassrooms" />
+              </div>
+              <span class="year">2022 – 2023</span>
+            </div>
+            <article class="fresque-card" style="--c: #7451eb">
+              <h2>OpenClassrooms</h2>
+              <div class="role">Formation Développeur d'application Java</div>
+              <span class="tag form">Formation</span>
+              <ul>
+                <li>Outil de gestion de patients générant des rapports de santé pour les médecins</li>
+                <li>
+                  Optimisation des performances d'une application de tourisme (threads, algorithmes
+                  adaptés)
+                </li>
+                <li>Gestion des utilisateurs et de l'historique d'une application de paiement</li>
+                <li>Opérations CRUD pour organiser les données d'une application financière</li>
+                <li>
+                  Débogage et couverture de tests d'un système de parking repris en cours de
+                  développement
+                </li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="fresque-item">
+            <div class="stop">
+              <div class="logo" style="padding: 4px">
+                <img src="/assets/img/logos/gueret.jpg" alt="Gueret Automation" />
+              </div>
+              <span class="year">2019 – 2021</span>
+            </div>
+            <article class="fresque-card" style="--c: #d4232b">
+              <h2>Gueret Automation</h2>
+              <div class="role">Développeur automaticien</div>
+              <ul>
+                <li>Développement et modernisation des installations Gueret Automation sur site</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="fresque-item">
+            <div class="stop">
+              <div class="logo" style="padding: 4px">
+                <img src="/assets/img/logos/vnf.png" alt="Voies navigables de France" />
+              </div>
+              <span class="year">2019</span>
+            </div>
+            <article class="fresque-card" style="--c: #0d4f9e">
+              <h2>Voies navigables de France</h2>
+              <div class="role">Développeur automaticien</div>
+              <ul>
+                <li>
+                  Maintenance curative et préventive des écluses et barrages de la Seine et de l'Oise
+                </li>
+                <li>Modernisation des installations</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="fresque-item">
+            <div class="stop">
+              <div class="logo">
+                <img src="/assets/img/logos/bouygues.webp" alt="Bouygues Énergies &amp; Services" />
+              </div>
+              <span class="year">2017 – 2018</span>
+            </div>
+            <article class="fresque-card" style="--c: #e2620e">
+              <h2>Bouygues Énergies &amp; Services</h2>
+              <div class="role">Développeur automaticien</div>
+              <ul>
+                <li>Développement, automatisation et mise en service d'îlots robotisés</li>
+                <li>
+                  Rédaction d'analyses fonctionnelles et de risques à partir des cahiers des charges
+                </li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="fresque-item">
+            <div class="stop">
+              <div class="logo" style="background: #ececec; padding: 4px">
+                <img src="/assets/img/logos/axeperf.jpg" alt="Axeperf" />
+              </div>
+              <span class="year">2012</span>
+            </div>
+            <article class="fresque-card" style="--c: #0e9fc6">
+              <h2>Axeperf</h2>
+              <div class="role">Technicien informatique</div>
+              <ul>
+                <li>Installation et réparation de matériel informatique</li>
+                <li>Assistance client et interventions à domicile</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
     </main>
 
     <div id="footer-placeholder"></div>
