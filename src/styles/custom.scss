@@ -290,6 +290,29 @@ main {
     }
   }
 
+  // Logos des formations : cliquables vers le site de l'établissement
+  .logo-link {
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+
+    &:hover,
+    &:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(31, 78, 121, 0.25);
+    }
+  }
+
+  // Logo d'école affiché sous celui de l'entreprise (alternance)
+  .logo--school {
+    height: 56px;
+    padding: 6px;
+
+    @media (max-width: 600px) {
+      height: 44px;
+    }
+  }
+
   .year {
     font-weight: 700;
     font-size: 14px;
@@ -393,8 +416,20 @@ main {
     border: 1px solid var(--doc-border);
     font-size: 14px;
 
-    b {
+    b,
+    .school-link {
+      font-weight: 700;
       color: var(--doc-text);
+    }
+
+    .school-link {
+      text-decoration-color: var(--doc-h2);
+      text-underline-offset: 2px;
+
+      &:hover,
+      &:focus-visible {
+        color: var(--doc-h1);
+      }
     }
   }
 
