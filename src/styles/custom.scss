@@ -474,3 +474,52 @@ main {
     }
   }
 }
+
+// Page Présentation : même base que les réalisations, avec les particularités
+// du document Word (sections en petites capitales décalées, texte justifié).
+.doc-presentation {
+  max-width: 64rem;
+
+  p {
+    text-align: justify;
+    hyphens: auto;
+  }
+
+  h2 {
+    font-variant: small-caps;
+    font-weight: 700;
+    font-size: 1.45rem;
+    letter-spacing: 0.02em;
+    padding-left: 2rem;
+
+    @media (max-width: 575.98px) {
+      padding-left: 0;
+    }
+  }
+
+  // Le premier titre de section suit directement la photo flottante
+  section:first-of-type h2 {
+    margin-top: 0;
+  }
+}
+
+.presentation-photo {
+  float: right;
+  width: min(320px, 40%);
+  margin: 0.25rem 0 1.5rem 2rem;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--bs-border-radius-lg);
+    border-top: 4px solid var(--doc-h2);
+    box-shadow: 0 6px 24px rgba(31, 78, 121, 0.18);
+  }
+
+  @media (max-width: 767.98px) {
+    float: none;
+    width: min(320px, 100%);
+    margin: 0 auto 2rem;
+  }
+}
