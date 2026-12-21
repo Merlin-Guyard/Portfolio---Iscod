@@ -21,6 +21,35 @@ $navbar-padding-y: 1rem;
 // Styles spécifiques au portfolio
 // =========================================================
 
+// Palette commune, reprise des documents Word des réalisations.
+// À utiliser pour toutes les pages de contenu (réalisations, parcours, contact...).
+:root {
+  --doc-title: #2e75b5; // titre principal / Titre 1
+  --doc-h1: #2e75b5;
+  --doc-h2: #5b9bd5; // Titre 2
+  --doc-text: #1f4e79; // texte courant
+  --doc-muted: #4a6f93; // texte secondaire
+  --doc-tint: #eef4fa; // fonds légers
+  --doc-border: #cfe0f1; // bordures légères
+  --doc-font: Calibri, "Segoe UI", system-ui, sans-serif;
+}
+
+// Thème "document" applicable à une page entière (<main class="... doc-theme">).
+.doc-theme {
+  color: var(--doc-text);
+  font-family: var(--doc-font);
+
+  h1 {
+    color: var(--doc-title);
+    font-weight: 700;
+  }
+
+  .doc-lead {
+    color: var(--doc-muted);
+    font-size: 1.1rem;
+  }
+}
+
 // Sticky footer : plaque le footer en bas de l'écran même quand
 // le contenu de la page est plus court que la hauteur de la fenêtre.
 html,
@@ -82,9 +111,15 @@ main {
 
 // Cartes de la page Contact : un moyen de contact par carte, entièrement cliquable.
 .contact-card {
-  color: inherit;
+  color: var(--doc-text);
   text-decoration: none;
   text-align: center;
+  border-color: var(--doc-border);
+  border-top: 4px solid var(--doc-h2);
+
+  h2 {
+    color: var(--doc-h1);
+  }
 
   .card-body {
     display: flex;
@@ -101,14 +136,14 @@ main {
   }
 
   &__value {
-    color: var(--bs-secondary-color);
+    color: var(--doc-muted);
     word-break: break-word;
     margin-bottom: 1.25rem;
   }
 
   &__cta {
     margin-top: auto;
-    color: var(--bs-primary);
+    color: var(--doc-h1);
     font-weight: 600;
 
     .bi {
@@ -126,11 +161,11 @@ main {
 // Frise du parcours (pages/parcours.html) : verticale, le plus récent en haut,
 // la flèche pointe vers le haut.
 .fresque-wrap {
-  --ink: #1f2a3a;
-  --muted: #5b6778;
+  --ink: var(--doc-text);
+  --muted: var(--doc-muted);
   --fresque-bg: var(--bs-body-bg);
-  --accent: #2563eb;
-  --accent2: #7c3aed;
+  --accent: var(--doc-h1);
+  --accent2: var(--doc-text);
   --logo-w: 132px;
   --gap: 22px;
 
@@ -150,11 +185,12 @@ main {
     font-size: 13px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--accent);
+    color: var(--doc-h2);
     font-weight: 600;
   }
 
   h1 {
+    color: var(--doc-title);
     font-size: 32px;
     font-weight: 700;
     margin-top: 6px;
@@ -188,8 +224,8 @@ main {
       180deg,
       var(--accent2) 0%,
       var(--accent) 30%,
-      #0ea5e9 60%,
-      #94a3b8 100%
+      var(--doc-h2) 60%,
+      var(--doc-border) 100%
     );
   }
 
@@ -272,7 +308,7 @@ main {
     border-radius: 14px;
     padding: 18px 20px 16px;
     box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
-    border-left: 4px solid var(--c, #94a3b8);
+    border-left: 4px solid var(--c, var(--doc-h2));
     position: relative;
 
     &::before {
@@ -293,7 +329,7 @@ main {
     }
 
     .role {
-      color: var(--c, #334155);
+      color: var(--c, var(--doc-h1));
       font-weight: 600;
       font-size: 14.5px;
       margin-top: 2px;
@@ -311,7 +347,8 @@ main {
     }
 
     &.current {
-      box-shadow: 0 6px 24px rgba(124, 58, 237, 0.18);
+      --c: var(--doc-text);
+      box-shadow: 0 6px 24px rgba(46, 117, 181, 0.2);
     }
   }
 
@@ -326,8 +363,8 @@ main {
     margin-top: 10px;
 
     &.live {
-      background: #ede9fe;
-      color: #6d28d9;
+      background: #dbe8f5;
+      color: var(--doc-text);
 
       &::before {
         content: "";
@@ -335,7 +372,7 @@ main {
         width: 7px;
         height: 7px;
         border-radius: 50%;
-        background: #7c3aed;
+        background: var(--doc-h1);
         margin-right: 6px;
         vertical-align: 1px;
         animation: fresque-pulse 1.6s infinite;
@@ -343,8 +380,8 @@ main {
     }
 
     &.form {
-      background: #e0f2fe;
-      color: #0369a1;
+      background: var(--doc-tint);
+      color: var(--doc-h1);
     }
   }
 
@@ -352,12 +389,12 @@ main {
     margin-top: 12px;
     padding: 10px 12px;
     border-radius: 10px;
-    background: #f5f3ff;
-    border: 1px solid #ddd6fe;
+    background: var(--doc-tint);
+    border: 1px solid var(--doc-border);
     font-size: 14px;
 
     b {
-      color: #5b21b6;
+      color: var(--doc-text);
     }
   }
 
@@ -381,14 +418,9 @@ main {
 // Mise en page des réalisations : reprend les styles du document Word
 // (Titre 1 / Titre 2 numérotés, texte bleu foncé, puces ● et tirets).
 .doc-realisation {
-  --doc-title: #2e75b5;
-  --doc-h1: #2e75b5;
-  --doc-h2: #5b9bd5;
-  --doc-text: #1f4e79;
-
   max-width: 52rem;
   color: var(--doc-text);
-  font-family: Calibri, "Segoe UI", system-ui, sans-serif;
+  font-family: var(--doc-font);
   font-size: 1.05rem;
   line-height: 1.6;
 
